@@ -1,0 +1,16 @@
+name = "chympe-booking-backend"
+main = "worker.js"
+compatibility_date = "2026-08-31"
+
+# One backend serves every destination site. Add new site slugs to
+# ALLOWED_SITES as you launch them — no redeploy of frontend logic needed.
+[vars]
+ALLOWED_SITES = "krem-chympe,wilderness-expedition,falls"
+ALLOWED_ORIGINS = "https://YOURUSERNAME.github.io"
+
+[[kv_namespaces]]
+binding = "BOOKINGS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Set these with: wrangler secret put BOT_TOKEN / ADMIN_CHAT_ID / WEBHOOK_SECRET
+# Never put tokens in this file.
